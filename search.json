@@ -2360,7 +2360,18 @@
     "href": "chapters/Supplemental/worksheets/index.html",
     "title": "Extra Practice Worksheets",
     "section": "",
-    "text": "Unit 1 - Algebra Foundations\nHere are some worksheets that will give you practice on various topics.",
+    "text": "EOC Review\nHere are some worksheets that will give you practice on various topics.",
+    "crumbs": [
+      "Supplemental",
+      "Extra Practice Worksheets"
+    ]
+  },
+  {
+    "objectID": "chapters/Supplemental/worksheets/index.html#eoc-review",
+    "href": "chapters/Supplemental/worksheets/index.html#eoc-review",
+    "title": "Extra Practice Worksheets",
+    "section": "",
+    "text": "EOC Review (two days, printable PDF)",
     "crumbs": [
       "Supplemental",
       "Extra Practice Worksheets"
@@ -2370,8 +2381,8 @@
     "objectID": "chapters/Supplemental/worksheets/index.html#unit-1---algebra-foundations",
     "href": "chapters/Supplemental/worksheets/index.html#unit-1---algebra-foundations",
     "title": "Extra Practice Worksheets",
-    "section": "",
-    "text": "Pre-test\nGCF Maze",
+    "section": "Unit 1 - Algebra Foundations",
+    "text": "Unit 1 - Algebra Foundations\n\nPre-test\nGCF Maze",
     "crumbs": [
       "Supplemental",
       "Extra Practice Worksheets"
