@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.6in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\raggedcolumns
+
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.4in}
+\pagestyle{empty}
+
+\newif\ifkey
+\ifdefined\iskey \keytrue \fi
+
+% \prob[work height]{question}{key answer}
+\newcommand{\prob}[3][2.5cm]{%
+  \item\begin{minipage}[t]{\linewidth}
+    #2\par\vspace{3pt}
+    \begin{minipage}[t][#1][t]{\linewidth}
+      \ifkey\color{red}\small #3\fi
+    \end{minipage}
+  \end{minipage}\par\vspace{6pt}}
+
+% four answer choices in a 2 x 2 grid
+\newcommand{\choices}[4]{\par\vspace{2pt}
+  \begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+  A. \ #1 & B. \ #2\\[3pt]
+  C. \ #3 & D. \ #4
+  \end{tabular}}
+
+\newcommand{\choicestall}[4]{\par\vspace{4pt}
+  \begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+  A. \ #1 & B. \ #2\\[14pt]
+  C. \ #3 & D. \ #4
+  \end{tabular}}
+
+\newcommand{\topic}[1]{\par\goodbreak\vspace{4pt}{\large\bfseries #1}\par\nopagebreak\vspace{2pt}}
+
+\newcommand{\header}[1]{%
+  \begin{center}
+    {\LARGE\bfseries EOC Review}\\[3pt]
+    {\large #1}\ifkey\ {\large\color{red}(Key)}\fi
+  \end{center}
+  \vspace{-4pt}
+  Name: \rule{6.5cm}{0.4pt} \hfill Date: \rule{3.5cm}{0.4pt}\par\vspace{6pt}
+  Work with your group. Show your work. For multiple choice, circle the answer.\par\vspace{6pt}}
+
+\newcommand{\numline}[1]{%
+  \begin{tikzpicture}[scale=0.55]
+    \draw[<->,thick] (-6.7,0) -- (6.7,0);
+    \foreach \x in {-6,...,6} {\draw (\x,0.15) -- (\x,-0.15) node[below,font=\footnotesize] {$\x$};}
+    \ifkey #1\fi
+  \end{tikzpicture}}
+
+\newcommand{\grid}[1]{%
+  \begin{tikzpicture}[scale=0.38]
+    \draw[gray!45] (-6,-6) grid (6,6);
+    \draw[<->,thick] (-6.6,0) -- (6.6,0) node[right] {$x$};
+    \draw[<->,thick] (0,-6.6) -- (0,6.6) node[above] {$y$};
+    \foreach \t in {-6,-4,-2,2,4,6} {
+      \node[below,font=\scriptsize] at (\t,0) {$\t$};
+      \node[left,font=\scriptsize] at (0,\t) {$\t$};}
+    \ifkey #1\fi
+  \end{tikzpicture}}
+
+\begin{document}
+
+%==================== DAY 1 ====================
+\header{Day 1: Expressions, Equations, and Lines}
+
+\begin{multicols}{2}
+
+\topic{Expressions and Functions}
+\begin{enumerate}[leftmargin=*]
+\prob[0.6cm]{A taxi charges \$3.50 plus \$2.25 for each mile. Which expression gives the cost, in dollars, for a ride of $m$ miles?
+  \choices{$3.50m + 2.25$}{$2.25m + 3.50$}{$5.75m$}{$3.50 + 2.25 + m$}}
+  {B. \ \$2.25 for each mile is $2.25m$. Then add the \$3.50.}
+
+\prob[1.4cm]{The formula $F = \frac{9}{5}C + 32$ changes a Celsius temperature to Fahrenheit. What is $F$ when $C = -10$?}
+  {$F = \frac{9}{5}(-10) + 32 = -18 + 32 = 14$\\ $14^\circ$F}
+
+\prob[1.0cm]{Which expression is equivalent to $4(2x - 3) - 5x$?
+  \choices{$3x - 3$}{$3x - 12$}{$13x - 12$}{$8x - 17$}}
+  {B. \ $8x - 12 - 5x = 3x - 12$}
+
+\prob[1.0cm]{Select \textbf{all} the expressions that are equivalent to $6x + 9$.\\[3pt]
+  \begin{tabular}{@{}l@{\hspace{1.5em}}l@{\hspace{1.5em}}l@{}}
+  A. \ $3(2x + 3)$ & B. \ $6(x + 9)$ & C. \ $2x + 4x + 9$\\[3pt]
+  D. \ $3(2x + 9)$ & E. \ $9 + 6x$ &
+  \end{tabular}}
+  {A, C, and E. \ B is $6x + 54$. D is $6x + 27$.}
+
+\prob[1.0cm]{Which set of points shows $y$ as a function of $x$?\\[3pt]
+  A. \ $\{(1, 4), \ (2, 5), \ (1, 6)\}$\\
+  B. \ $\{(2, 3), \ (4, 3), \ (6, 3)\}$\\
+  C. \ $\{(0, 1), \ (0, 2), \ (0, 3)\}$\\
+  D. \ $\{(5, 1), \ (6, 2), \ (5, 3)\}$}
+  {B. Each input has one output. Sharing the output 3 is OK. A, C, and D each have an input with two outputs.}
+
+\prob[1.6cm]{A driver is on a 300 mile trip. The function $f(x) = 300 - 55x$ gives the miles left after $x$ hours.\\
+  Part A: Find $f(2)$.\\
+  Part B: What does $f(2)$ mean in this story?}
+  {A: $f(2) = 300 - 55(2) = 190$\\ B: After 2 hours, the driver has 190 miles left.}
+\end{enumerate}
+
+\topic{Equations and Inequalities}
+\begin{enumerate}[leftmargin=*,resume]
+\prob[1.4cm]{Solve. \quad $5 = \dfrac{x}{3} - 2$}
+  {$7 = \frac{x}{3}$\\ $x = 21$}
+
+\prob[1.8cm]{Solve. \quad $3(x - 4) + 2x = 18$}
+  {$3x - 12 + 2x = 18$\\ $5x - 12 = 18$\\ $5x = 30$, \ $x = 6$}
+
+\prob[1.0cm]{What value of $n$ makes $6n - 4 = 2n + 12$ true?
+  \choices{$-4$}{$2$}{$4$}{$8$}}
+  {C. \ $4n - 4 = 12$, \ $4n = 16$, \ $n = 4$}
+
+\prob[1.6cm]{Maya solved $2(x + 5) = 18$. Here is her work.\\[2pt]
+  \hspace*{1em}Step 1: \ $2x + 5 = 18$\\
+  \hspace*{1em}Step 2: \ $2x = 13$\\
+  \hspace*{1em}Step 3: \ $x = 6.5$\\[2pt]
+  In which step did Maya make her first mistake? What is the correct answer?}
+  {Step 1. The 2 multiplies the 5 too: $2x + 10 = 18$\\ $2x = 8$, \ $x = 4$}
+
+\prob[1.0cm]{Which equation has \textbf{no} solution?
+  \choices{$2(x + 3) = 2x + 6$}{$4x - 1 = 4x + 5$}{$3x + 1 = x + 5$}{$5x = 0$}}
+  {B. \ Subtract $4x$: $-1 = 5$ is false.\\ (A has infinitely many. C: $x = 2$. D: $x = 0$.)}
+
+\prob[1.8cm]{A rectangle has width $w$ and length $w + 3$. The perimeter is 46 cm. Find the width and the length. (Perimeter: add all four sides.)\\[4pt]
+  \begin{tikzpicture}
+    \draw[thick] (0,0) rectangle (3.4,1.3);
+    \node[below] at (1.7,0) {$w + 3$};
+    \node[left] at (0,0.65) {$w$};
+  \end{tikzpicture}}
+  {$w + (w + 3) + w + (w + 3) = 46$\\ $4w + 6 = 46$, \ $4w = 40$, \ $w = 10$\\ Width 10 cm, length 13 cm}
+
+\prob[1.2cm]{The perimeter of a rectangle is $P = 2l + 2w$. Which equation is solved for $l$?
+  \choicestall{$l = P - 2w$}{$l = \dfrac{P - 2w}{2}$}{$l = \dfrac{P}{2} - 2w$}{$l = 2P - 2w$}}
+  {B. \ $2l = P - 2w$, then divide both sides by 2.}
+
+\prob[1.6cm]{Solve $2x + 3y = 12$ for $y$.}
+  {$3y = 12 - 2x$\\[2pt] $y = \frac{12 - 2x}{3}$ \ or \ $y = -\frac{2}{3}x + 4$}
+
+\prob[1.0cm]{Solve. Graph the answer on the number line.\\[3pt]
+  $-2x + 3 \le 11$\\[4pt]
+  \numline{\draw[->,red,ultra thick] (-4,0) -- (6.6,0); \fill[red] (-4,0) circle (0.2);}}
+  {$-2x \le 8$. Divide by $-2$ and flip the sign: $x \ge -4$}
+
+\prob[1.9cm]{You buy one popcorn for \$6. Movie tickets cost \$9 each. You have \$40. Write and solve an inequality for the number of tickets $t$ you can buy.}
+  {$9t + 6 \le 40$\\ $9t \le 34$\\ $t \le 3.77\ldots$ \ You can buy at most 3 tickets.}
+\end{enumerate}
+
+\topic{Lines and Data}
+\begin{enumerate}[leftmargin=*,resume]
+\prob[1.0cm]{The table shows the cost to rent a bike.\\[3pt]
+  \begin{tabular}{|c|c|c|c|c|}\hline
+  Hours & 2 & 4 & 6 & 8\\\hline
+  Cost (\$) & 22 & 34 & 46 & 58\\\hline
+  \end{tabular}\\[3pt]
+  What is the rate of change?
+  \choices{\$2 per hour}{\$6 per hour}{\$11 per hour}{\$12 per hour}}
+  {B. \ The cost goes up \$12 every 2 hours. $\frac{12}{2} = 6$}
+
+\prob[0.2cm]{Graph \ $y = \frac{2}{3}x - 1$.\\[4pt]
+  \grid{\draw[red,thick,<->] (-6,-5) -- (6,3);
+        \foreach \p in {(-3,-3),(0,-1),(3,1)} {\fill[red] \p circle (0.2);}}}
+  {}
+
+\prob[1.4cm]{The scatter plot shows hours studied and test scores. The line of best fit is $y = 6x + 52$.\\[3pt]
+  \begin{tikzpicture}[xscale=0.48,yscale=0.48]
+    \draw[gray!40] (0,0) grid (8,5);
+    \draw[->,thick] (0,0) -- (8.5,0) node[right,font=\scriptsize] {hours};
+    \draw[->,thick] (0,0) -- (0,5.4) node[above,font=\scriptsize] {score};
+    \foreach \x in {0,2,4,6,8} {\node[below,font=\scriptsize] at (\x,0) {$\x$};}
+    \foreach \y/\l in {0/50,1/60,2/70,3/80,4/90,5/100} {\node[left,font=\scriptsize] at (0,\y) {$\l$};}
+    \foreach \x/\y in {1/60,2/63,3/72,4/74,5/83,6/86,7/95,8/98} {\fill (\x,{(\y-50)/10}) circle (0.12);}
+    \draw[thick,orange!90!black] (0,0.2) -- (8,5);
+  \end{tikzpicture}\\[3pt]
+  a) Is the correlation positive, negative, or none?\\
+  b) Use the line to predict the score for 5 hours.\\
+  c) What does the 6 mean?}
+  {a) Positive \quad b) $6(5) + 52 = 82$\\ c) The score goes up about 6 points for each extra hour of study.}
+\end{enumerate}
+
+\end{multicols}
+
+\newpage
+%==================== DAY 2 ====================
+\header{Day 2: Systems, Exponents, and Quadratics}
+
+\begin{multicols}{2}
+
+\topic{Linear Models and Systems}
+\begin{enumerate}[leftmargin=*,start=20]
+\prob[2.6cm]{A plumber charges \$150 for 2 hours of work and \$240 for 4 hours. Write a linear function $C(h)$ for the cost of $h$ hours.}
+  {$m = \frac{240 - 150}{4 - 2} = \frac{90}{2} = 45$\\ $150 = 45(2) + b$, \ $b = 60$\\ $C(h) = 45h + 60$}
+
+\prob[2cm]{The plumber's cost is $C(h) = 45h + 60$.\\
+  a) What does 45 mean?\\
+  b) What does 60 mean?\\
+  c) How much do 3 hours cost?}
+  {a) \$45 for each hour\\ b) \$60 to start (the cost at 0 hours)\\ c) $45(3) + 60 = \$195$}
+
+\prob[1.6cm]{What is the solution to this system?\\[2pt]
+  \hspace*{1em}$y = x + 2$\\ \hspace*{1em}$3x + y = 14$
+  \choices{$(2, 4)$}{$(3, 5)$}{$(4, 6)$}{$(5, -1)$}}
+  {B. \ $3x + (x + 2) = 14$, \ $4x = 12$, \ $x = 3$, \ $y = 5$\\ (A and C work only in the first equation. D works only in the second.)}
+
+\prob[3.2cm]{Adult tickets cost \$8. Student tickets cost \$5. A group buys 20 tickets for \$127.\\
+  Part A: Write a system of equations.\\
+  Part B: How many of each kind did they buy?}
+  {A: $a + s = 20$ \ and \ $8a + 5s = 127$\\ B: $s = 20 - a$\\ $8a + 5(20 - a) = 127$\\ $3a + 100 = 127$, \ $a = 9$, \ $s = 11$\\ 9 adult, 11 student}
+
+\prob[1.6cm]{a) Which point is a solution of $y > 3x - 4$?
+  \choices{$(2, 1)$}{$(0, -5)$}{$(1, 0)$}{$(3, 5)$}\\[3pt]
+  b) When you graph $y > 3x - 4$, is the line dashed or solid?}
+  {a) C. \ $0 > 3(1) - 4$ means $0 > -1$. True.\\ (D gives $5 > 5$, false: it is on the line.)\\ b) Dashed. Points on the line are not solutions.}
+\end{enumerate}
+
+\topic{Exponents and Polynomials}
+\begin{enumerate}[leftmargin=*,resume]
+\prob[1.1cm]{Which expression is equivalent to $(2x^3)^2 \cdot 3x$?
+  \choices{$6x^7$}{$12x^6$}{$12x^7$}{$36x^7$}}
+  {C. \ $(2x^3)^2 = 4x^6$, \ $4x^6 \cdot 3x = 12x^7$}
+
+\prob[1.1cm]{Select \textbf{all} the expressions that are equivalent to $x^6$.\\[3pt]
+  \begin{tabular}{@{}l@{\hspace{1.5em}}l@{\hspace{1.5em}}l@{}}
+  A. \ $x^2 \cdot x^3$ & B. \ $(x^3)^2$ & C. \ $\dfrac{x^{12}}{x^2}$\\[8pt]
+  D. \ $x^8 \cdot x^{-2}$ & E. \ $6x$ & F. \ $x^6 \cdot x^0$
+  \end{tabular}}
+  {B, D, and F. \ A is $x^5$. C is $x^{10}$.}
+
+\prob[1.1cm]{Which expression is equivalent to $x^{\frac{3}{4}}$?
+  \choicestall{$\sqrt[4]{x^3}$}{$\sqrt[3]{x^4}$}{$\dfrac{3}{4}x$}{$\dfrac{x^3}{4}$}}
+  {A. \ The 4 is the root. The 3 is the power.}
+
+\prob[1.6cm]{Which expression is equivalent to $(2x - 3)(x + 4)$?
+  \choices{$2x^2 - 12$}{$2x^2 + 5x - 12$}{$2x^2 + 11x - 12$}{$2x^2 - 5x - 12$}}
+  {B. \ $2x^2 + 8x - 3x - 12 = 2x^2 + 5x - 12$}
+
+\prob[2cm]{Factor completely. \quad $3x^2 - 12x - 15$}
+  {$3(x^2 - 4x - 5)$\\ $3(x - 5)(x + 1)$}
+
+\prob[2cm]{Factor. \quad $2x^2 + 7x + 3$}
+  {$a \cdot c = 6$: \ $6 \cdot 1 = 6$ and $6 + 1 = 7$\\ $(2x + 1)(x + 3)$}
+
+\prob[1.8cm]{Which is the factored form of $6x^2 + 9x - 6$?
+  \choices{$3(2x + 1)(x - 2)$}{$3(2x - 1)(x + 2)$}{$3(x - 1)(2x + 2)$}{$3(2x - 3)(x + 2)$}}
+  {B. \ $3(2x^2 + 3x - 2)$. \ $a \cdot c = -4$: \ $4$ and $-1$\\ $3(2x - 1)(x + 2)$}
+\end{enumerate}
+
+\topic{Solving Quadratics}
+\begin{enumerate}[leftmargin=*,resume]
+\prob[1.2cm]{What are the solutions of $(2x - 1)(x + 5) = 0$?
+  \choices{$\frac{1}{2}$ and $-5$}{$-\frac{1}{2}$ and $5$}{$2$ and $-5$}{$1$ and $-5$}}
+  {A. \ $2x - 1 = 0$ gives $x = \frac12$. \ $x + 5 = 0$ gives $x = -5$.}
+
+\prob[2.2cm]{Solve by factoring. \quad $3x^2 - 10x = 8$}
+  {$3x^2 - 10x - 8 = 0$\\ $(3x + 2)(x - 4) = 0$\\ $x = -\frac{2}{3}$ or $x = 4$}
+
+\prob[2.2cm]{The graph of $f(x) = 2x^2 - 8x - 10$ is a parabola. Where does it cross the $x$-axis?}
+  {Set $f(x) = 0$: \ $2(x^2 - 4x - 5) = 0$\\ $2(x - 5)(x + 1) = 0$\\ At $(5, 0)$ and $(-1, 0)$}
+
+\prob[2.4cm]{A rectangle's length is 3 feet more than twice its width. Its area is 44 square feet. Find the width and the length.\\[4pt]
+  \begin{tikzpicture}
+    \draw[thick] (0,0) rectangle (3.4,1.3);
+    \node[below] at (1.7,0) {$2x + 3$};
+    \node[left] at (0,0.65) {$x$};
+    \node at (1.7,0.65) {44 ft$^2$};
+  \end{tikzpicture}}
+  {$x(2x + 3) = 44$\\ $2x^2 + 3x - 44 = 0$\\ $(2x + 11)(x - 4) = 0$\\ $x = 4$ \ ($-\frac{11}{2}$ cannot be a length)\\ Width 4 ft, length 11 ft}
+\end{enumerate}
+
+\begin{center}\vspace{-4pt}
+\fbox{\parbox{0.85\linewidth}{\centering
+  For $ax^2 + bx + c = 0$: \quad
+  $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$}}
+\end{center}
+
+\begin{enumerate}[leftmargin=*,resume]
+\prob[2.6cm]{Solve with the quadratic formula.\\[3pt] $3x^2 = 5x + 2$}
+  {$3x^2 - 5x - 2 = 0$\\ $a = 3$, \ $b = -5$, \ $c = -2$\\[2pt]
+   $x = \frac{5 \pm \sqrt{25 + 24}}{6} = \frac{5 \pm 7}{6}$\\[2pt]
+   $x = 2$ or $x = -\frac{1}{3}$}
+
+\prob[1.4cm]{What are the solutions of $2x^2 + 3x - 1 = 0$?
+  \choicestall{$\dfrac{-3 \pm \sqrt{17}}{4}$}{$\dfrac{3 \pm \sqrt{17}}{4}$}{$\dfrac{-3 \pm \sqrt{1}}{4}$}{$\dfrac{-3 \pm \sqrt{17}}{2}$}}
+  {A. \ $a = 2$, \ $b = 3$, \ $c = -1$\\ $b^2 - 4ac = 9 - 4(2)(-1) = 9 + 8 = 17$}
+
+\prob[3.4cm]{A ball is thrown up from the top of a building. Its height in feet after $t$ seconds is $h(t) = -16t^2 + 32t + 48$.\\
+  Part A: Find $h(0)$. What does it mean?\\
+  Part B: Find $h(1)$. What does it mean?\\
+  Part C: When does the ball hit the ground?}
+  {A: $h(0) = 48$. The building is 48 ft tall (the ball starts 48 ft up).\\
+   B: $h(1) = -16 + 32 + 48 = 64$. After 1 second the ball is 64 ft high.\\
+   C: $-16t^2 + 32t + 48 = 0$. Divide by $-16$: $t^2 - 2t - 3 = 0$\\
+   $(t - 3)(t + 1) = 0$, \ $t = 3$ ($-1$ is not a time)\\ After 3 seconds}
+\end{enumerate}
+
+\end{multicols}
+
+\end{document}

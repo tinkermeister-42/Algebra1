@@ -4,6 +4,11 @@ Here are some worksheets that will give you practice on various topics.
 
 ***
 
+## EOC Review
+
+  - [EOC Review (two days, printable PDF)](EOC/EOC_Review.pdf)
+
+
 ## Unit 1 - Algebra Foundations
   - [Pre-test](Unit_1/Unit_1_Pretest.pdf)
   - [GCF Maze](Unit_1/gcf_maze.pdf)

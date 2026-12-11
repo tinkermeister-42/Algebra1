@@ -23,6 +23,8 @@ resources:
   # The teacher's older PDF exports of everything else are not served - the
   # HTML prints, and those exports predate every correction since.
   - assessments/Unit_*/*.pdf
+  # EOC review key (PDF built from chapters/Supplemental/worksheets/EOC/EOC_Review.tex)
+  - assessments/EOC/*.pdf
 
 extensions:
   - glossary
